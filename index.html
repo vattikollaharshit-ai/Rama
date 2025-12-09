@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <title>Solo Leveling Study Dungeon</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#02040a" />
 </head>
 <body>
   <div class="background-overlay"></div>
@@ -31,7 +33,7 @@
 
       <div class="form-row">
         <label for="mainMinutes">Main timer (minutes, static)</label>
-        <input type="number" id="mainMinutes" min="1" max="600" value="60" />
+        <input type="number" id="mainMinutes" min="1" max="600" value="60" inputmode="numeric" />
       </div>
 
       <div class="session-info">
@@ -49,7 +51,7 @@
     <section class="card" id="timers-section">
       <h2>Timer Core</h2>
       <p class="section-desc">
-        The main timer is your total available time. The question timer tracks each question separately. Only submissions affect the main timer.
+        Main timer is your total static time. Only submissions reduce it. Question timer tracks each question: start, pause, resume.
       </p>
 
       <div class="timers-grid">
@@ -90,7 +92,7 @@
     <section class="card" id="logs-section">
       <h2>Battle Logs</h2>
       <p class="section-desc">
-        Each submission becomes a log. Status (correct / incorrect / unattempted) appears directly in the log. Merge, clear, or export to Excel.
+        Each submission becomes a log. Status appears directly in the log. Merge, clear, or export to Excel.
       </p>
 
       <div class="logs-controls">
@@ -111,9 +113,7 @@
               <th>Actions</th>
             </tr>
           </thead>
-          <tbody id="logsBody">
-            <!-- logs go here -->
-          </tbody>
+          <tbody id="logsBody"></tbody>
         </table>
       </div>
     </section>
